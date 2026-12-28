@@ -205,8 +205,26 @@ class _Finder extends RecursiveAstVisitor<void> {
       _add(node, 'flip', '${!node.value}');
 
   @override
-  void visitIntegerLiteral(IntegerLiteral node) =>
+  void visitIntegerLiteral(IntegerLiteral node) {
+    if (!_looks(node)) {
       _add(node, 'one more', '${(node.value ?? 0) + 1}');
+    }
+  }
+
+  /// Whether the number is a size or a colour on screen. Changing one changes
+  /// how the app looks and nothing that it does.
+  bool _looks(AstNode node) {
+    if (!file.startsWith('lib/ui/')) {
+      return false;
+    }
+    for (AstNode? at = node.parent; at != null; at = at.parent) {
+      if (at is VariableDeclarationList) {
+        final String type = at.type?.toSource() ?? '';
+        return at.isConst && (type == 'double' || type == 'Color');
+      }
+    }
+    return false;
+  }
 
   @override
   void visitExpressionStatement(ExpressionStatement node) {
