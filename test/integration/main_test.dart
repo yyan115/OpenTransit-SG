@@ -12,6 +12,7 @@ import 'package:opentransit_sg/ui/app.dart';
 import '../support/fake_map.dart';
 
 const String _files = 'plugins.flutter.io/path_provider';
+const int _turns = 500;
 
 void main() {
   testWidgets(
@@ -39,6 +40,15 @@ void main() {
       await tester.pump();
       expect(find.byType(TransitApp), findsOneWidget);
       expect(ended, ['done']);
+      // The network of the app is loaded and the home screen leaves its wait.
+      for (var i = 0; i < _turns; i++) {
+        if (find.text('No favourite stops yet').evaluate().isNotEmpty) {
+          break;
+        }
+        await tester.runAsync(pumpEventQueue);
+        await tester.pump();
+      }
+      expect(find.text('No favourite stops yet'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle();
       // The app keeps its model as long as the process runs.

@@ -43,6 +43,11 @@ const double _half = 0.5;
 const Duration _second = Duration(seconds: 1);
 const int _third = 3;
 const int _two = 2;
+const int _many = 20;
+
+/// A road that runs twice as far east as north, at the latitude of halves.
+const GeoPoint _far = GeoPoint(62, 4);
+const GeoPoint _offRoad = GeoPoint(61, 0);
 
 GeoPoint _away(double metres, [double bearing = _east]) =>
     offset(_here, metres, bearing);
@@ -147,6 +152,38 @@ void main() {
       distanceMetres(motion.at(_second * _half).point, _away(_step * _two)),
       lessThan(_tolerance),
     );
+  });
+
+  test('[MAP-2] a long road is measured to any of its parts', () {
+    final road = GeoPath([
+      for (var i = 0; i < _many; i++) _away(_step * i),
+      offset(_away(_step * (_many - 1)), _step, _north),
+    ]);
+    final double turn = road.length - _step;
+    expect(road.positionAt(turn - 1).bearing, closeTo(_east, _fine));
+    expect(road.positionAt(turn + 1).bearing, closeTo(_north, _fine));
+    expect(
+      distanceMetres(
+        road.positionAt(_step * _third).point,
+        _away(_step * _third),
+      ),
+      lessThan(_tolerance),
+    );
+  });
+
+  test('[MAP-2] a place off both axes of a road is measured', () {
+    final road = GeoPath(const [_low, _far]);
+    expect(
+      road.distanceAlong(_offRoad),
+      closeTo(road.length * _share, _step),
+    );
+  });
+
+  test('[TRIP-2] a ride of one stop waits where it starts', () {
+    final ServicePattern pattern = sampleNetwork().patterns.first;
+    final ride = RideTracker(sampleNetwork(), pattern, _two, _third);
+    expect(ride.update(pointAt(_two)), isNull);
+    expect(ride.state, RideState.waiting);
   });
 
   test('[TRIP-2] a stop counts only from close by', () {

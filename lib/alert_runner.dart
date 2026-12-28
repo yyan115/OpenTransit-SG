@@ -34,9 +34,15 @@ Future<void> runAlert(List<String> arguments, [AppServices? given]) async {
       services,
       lookupAppLocalizations(const Locale('en')),
     );
-    await runner.run(request);
+    // The service waits for the end of the alert, also of one that failed.
+    try {
+      await runner.run(request);
+    } finally {
+      await alertChannel.invokeMethod<void>('done');
+    }
+  } else {
+    await alertChannel.invokeMethod<void>('done');
   }
-  await alertChannel.invokeMethod<void>('done');
 }
 
 /// Turns alert events into notifications.

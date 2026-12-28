@@ -1,1 +1,344 @@
-[]
+[
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "swap -",
+    "line": "for (var step = 0; step < points.length && high - low > 1; step++) {",
+    "reason": "The search has converged when the ends are neighbours, so further steps and other bounds give the same segment"
+  },
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "swap <",
+    "line": "for (var step = 0; step < points.length && high - low > 1; step++) {",
+    "reason": "The search has converged when the ends are neighbours, so further steps and other bounds give the same segment"
+  },
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "swap >",
+    "line": "for (var step = 0; step < points.length && high - low > 1; step++) {",
+    "reason": "The search has converged when the ends are neighbours, so further steps and other bounds give the same segment"
+  },
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "one more",
+    "line": "for (var step = 0; step < points.length && high - low > 1; step++) {",
+    "reason": "The search has converged when the ends are neighbours, so further steps and other bounds give the same segment"
+  },
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "swap &&",
+    "line": "for (var step = 0; step < points.length && high - low > 1; step++) {",
+    "reason": "The search has converged when the ends are neighbours, so further steps and other bounds give the same segment"
+  },
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "always",
+    "line": "for (var step = 0; step < points.length && high - low > 1; step++) {",
+    "reason": "The search has converged when the ends are neighbours, so further steps and other bounds give the same segment"
+  },
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "never",
+    "line": "final double fraction = span == 0",
+    "reason": "Both ends of a segment without length are the same point"
+  },
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "one more",
+    "line": "final double fraction = span == 0",
+    "reason": "Both ends of a segment without length are the same point"
+  },
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "never",
+    "line": "if (squared == 0) {",
+    "reason": "Both ends of a segment without length are the same point"
+  },
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "one more",
+    "line": "if (squared == 0) {",
+    "reason": "Both ends of a segment without length are the same point"
+  },
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "one more",
+    "line": "return 0;",
+    "reason": "Both ends of a segment without length are the same point"
+  },
+  {
+    "file": "lib/domain/geo_path.dart",
+    "operator": "swap <",
+    "line": "if (gap < best && at >= after) {",
+    "reason": "Two places of a road at the same distance are both right"
+  },
+  {
+    "file": "lib/domain/geo.dart",
+    "operator": "one more",
+    "line": "_half * earthRadiusMetres * math.asin(math.min(1, math.sqrt(h)));",
+    "reason": "The root is above one only by rounding between opposite points of the earth"
+  },
+  {
+    "file": "lib/domain/alerts.dart",
+    "operator": "swap <=",
+    "line": "if (distanceMetres(position, stop.location) <= reachedStopMetres) {",
+    "reason": "It differs only at a distance of exactly 120 m, which no position has"
+  },
+  {
+    "file": "lib/domain/planner.dart",
+    "operator": "swap <",
+    "line": "if (best == null || cost(journey) < cost(best)) {",
+    "reason": "Of two trips with the same cost either is right"
+  },
+  {
+    "file": "lib/domain/tracking.dart",
+    "operator": "swap >=",
+    "line": "distanceMetres(match.position, position) >= minMoveMetres;",
+    "reason": "It differs only at a move of exactly 8 m, which no position has"
+  },
+  {
+    "file": "lib/domain/tracking.dart",
+    "operator": "swap <=",
+    "line": "if (gap <= bestGap) {",
+    "reason": "Of two buses at the same distance either is right"
+  },
+  {
+    "file": "lib/domain/tracking.dart",
+    "operator": "never",
+    "line": "final double fraction = duration.inMilliseconds == 0",
+    "reason": "A move that takes no time is at its end for every share of it"
+  },
+  {
+    "file": "lib/domain/tracking.dart",
+    "operator": "one more",
+    "line": "final double fraction = duration.inMilliseconds == 0",
+    "reason": "A move that takes no time is at its end for every share of it"
+  },
+  {
+    "file": "lib/domain/transit.dart",
+    "operator": "swap <=",
+    "line": "if (radius == null || distance <= radius) {",
+    "reason": "It differs only at exactly the radius, which no stop has"
+  },
+  {
+    "file": "lib/domain/transit.dart",
+    "operator": "one more",
+    "line": "const int notFound = -1;",
+    "reason": "Every comparison uses the name, so any negative number serves"
+  },
+  {
+    "file": "lib/domain/transit.dart",
+    "operator": "one more",
+    "line": "return 1;",
+    "reason": "A sort reads only the sign"
+  },
+  {
+    "file": "lib/domain/transit.dart",
+    "operator": "one more",
+    "line": "return -1;",
+    "reason": "A sort reads only the sign"
+  },
+  {
+    "file": "lib/domain/json.dart",
+    "operator": "swap >",
+    "line": "deepest = depth > deepest ? depth : deepest;",
+    "reason": "Taking the equal value changes nothing"
+  },
+  {
+    "file": "lib/domain/alert_request.dart",
+    "operator": "one more",
+    "line": "const int _fields = 5;",
+    "reason": "Only an assertion reads it and a larger bound holds as well"
+  },
+  {
+    "file": "lib/domain/alert_request.dart",
+    "operator": "one more",
+    "line": "const int _ends = 2;",
+    "reason": "Only an assertion reads it and a larger bound holds as well"
+  },
+  {
+    "file": "lib/data/lta_parser.dart",
+    "operator": "one more",
+    "line": "const int _trainLines = 9;",
+    "reason": "Only an assertion reads it and a larger bound holds as well"
+  },
+  {
+    "file": "lib/data/lta_parser.dart",
+    "operator": "one more",
+    "line": "const int _directions = 2;",
+    "reason": "Only an assertion reads it and a larger bound holds as well"
+  },
+  {
+    "file": "lib/ui/format.dart",
+    "operator": "one more",
+    "line": "const int _descriptionParts = 5;",
+    "reason": "Only an assertion reads it and a larger bound holds as well"
+  },
+  {
+    "file": "lib/ui/format.dart",
+    "operator": "one more",
+    "line": "const int _anyYear = 2000;",
+    "reason": "Any year shows the same time of day"
+  },
+  {
+    "file": "lib/data/demo_source.dart",
+    "operator": "one more",
+    "line": "static const int _hashFactor = 31;",
+    "reason": "Any number serves to make up times"
+  },
+  {
+    "file": "lib/data/demo_source.dart",
+    "operator": "one more",
+    "line": "static const int _hashRange = 1000003;",
+    "reason": "Any number serves to make up times"
+  },
+  {
+    "file": "lib/data/demo_source.dart",
+    "operator": "one more",
+    "line": "var hash = 0;",
+    "reason": "Any number serves to make up times"
+  },
+  {
+    "file": "lib/data/demo_source.dart",
+    "operator": "swap +",
+    "line": "hash = (hash * _hashFactor + unit) % _hashRange;",
+    "reason": "Any number serves to make up times"
+  },
+  {
+    "file": "lib/data/demo_source.dart",
+    "operator": "swap +",
+    "line": "now.millisecondsSinceEpoch + seed * Duration.millisecondsPerSecond;",
+    "reason": "Any offset gives made up times"
+  },
+  {
+    "file": "lib/data/demo_source.dart",
+    "operator": "swap +",
+    "line": "wheelchair: (seed + bus).isEven,",
+    "reason": "The sum and the difference of two numbers are even together"
+  },
+  {
+    "file": "lib/data/demo_source.dart",
+    "operator": "swap <",
+    "line": "return at < 0 ? null : path.positionAt(at).point;",
+    "reason": "It differs only in the first metre of a road"
+  },
+  {
+    "file": "lib/data/demo_source.dart",
+    "operator": "one more",
+    "line": "return at < 0 ? null : path.positionAt(at).point;",
+    "reason": "It differs only in the first metre of a road"
+  },
+  {
+    "file": "lib/data/debug_log.dart",
+    "operator": "swap >",
+    "line": "final List<String> kept = lines.length > maxLogLines",
+    "reason": "At the limit both keep every line"
+  },
+  {
+    "file": "lib/data/file_store.dart",
+    "operator": "flip",
+    "line": "flush: true,",
+    "reason": "A test cannot see whether the system has written to the disk"
+  },
+  {
+    "file": "lib/platform/map_files.dart",
+    "operator": "flip",
+    "line": "flush: true,",
+    "reason": "A test cannot see whether the system has written to the disk"
+  },
+  {
+    "file": "lib/data/http_get.dart",
+    "operator": "flip",
+    "line": "client.close(force: true);",
+    "reason": "The answer has been read, so nothing is left to cut off"
+  },
+  {
+    "file": "lib/data/bundled_network.dart",
+    "operator": "never",
+    "line": "if (stops.isEmpty || patterns.isEmpty) {",
+    "reason": "A route keeps only known stops, so no stops means no routes"
+  },
+  {
+    "file": "lib/data/polyline.dart",
+    "operator": "swap <",
+    "line": "for (var step = 0; step < encoded.length && index < encoded.length; step++) {",
+    "reason": "The end of the text stops the loop first"
+  },
+  {
+    "file": "lib/data/polyline.dart",
+    "operator": "always",
+    "line": "for (var step = 0; step < encoded.length && index < encoded.length; step++) {",
+    "reason": "The end of the text stops the loop first"
+  },
+  {
+    "file": "lib/ui/app.dart",
+    "operator": "always",
+    "line": "if (mounted) {",
+    "reason": "The screen is there when its first frame is done"
+  },
+  {
+    "file": "lib/ui/app_model.dart",
+    "operator": "flip",
+    "line": "bool alertRunning = false;",
+    "reason": "Loading sets it before any screen reads it"
+  },
+  {
+    "file": "lib/ui/map/map_screen.dart",
+    "operator": "one more",
+    "line": "const Duration _frame = Duration(milliseconds: 100);",
+    "reason": "A frame a millisecond later looks the same"
+  },
+  {
+    "file": "lib/ui/map/map_screen.dart",
+    "operator": "skip call",
+    "line": "await _draw();",
+    "reason": "The next frame draws the same"
+  },
+  {
+    "file": "lib/ui/map/map_screen.dart",
+    "operator": "one more",
+    "line": "final List<BusStop>? nearest = _model?.network.stopsNear(here, limit: 1);",
+    "reason": "The nearest stop is first in either case"
+  },
+  {
+    "file": "lib/ui/map/map_screen.dart",
+    "operator": "always",
+    "line": "if (nearest != null && nearest.isNotEmpty) {",
+    "reason": "A network has stops"
+  },
+  {
+    "file": "lib/ui/map/map_screen.dart",
+    "operator": "flip",
+    "line": "final bool current = ModalRoute.of(context)?.isCurrent ?? true;",
+    "reason": "The map is always inside a route"
+  },
+  {
+    "file": "lib/ui/live_board.dart",
+    "operator": "flip",
+    "line": "final bool current = ModalRoute.of(context)?.isCurrent ?? true;",
+    "reason": "A board is always inside a route"
+  },
+  {
+    "file": "lib/ui/search_screen.dart",
+    "operator": "one more",
+    "line": "final List<BusStop>? nearest = network?.stopsNear(place.location, limit: 1);",
+    "reason": "The nearest stop is first in either case"
+  },
+  {
+    "file": "lib/ui/map/map_model.dart",
+    "operator": "never",
+    "line": "service = id == null",
+    "reason": "Without a number no bus matches, so the service stays"
+  },
+  {
+    "file": "lib/ui/stop_screen.dart",
+    "operator": "never",
+    "line": "return index == notFound ? null : pattern!.stops[index].hours;",
+    "reason": "The stop of a route shown at a stop is always found"
+  },
+  {
+    "file": "lib/composition.dart",
+    "operator": "never",
+    "line": "final LtaClient? lta = demoBuild ? null : LtaClient(httpsGet, ltaKey);",
+    "reason": "Test builds are not demo builds"
+  }
+]

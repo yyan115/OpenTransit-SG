@@ -19,7 +19,8 @@ enum Outcome {
   invalid,
 }
 
-const Duration _limit = Duration(minutes: 3);
+const Duration _limit = Duration(minutes: 10);
+const List<String> _quick = ['test/unit/', 'test/contract/'];
 const List<String> _copied = [
   'pubspec.yaml',
   'pubspec.lock',
@@ -69,11 +70,29 @@ class Workspace {
     final file = File('$root/${mutant.place.file}');
     final String original = file.readAsStringSync();
     file.writeAsStringSync(mutant.apply(original));
-    final Outcome outcome = await _test(tests);
+    Outcome outcome = Outcome.survived;
+    for (final List<String> batch in _batches(tests)) {
+      outcome = await _test(batch);
+      if (outcome != Outcome.survived) {
+        break;
+      }
+    }
     file.writeAsStringSync(original);
     assert(file.readAsStringSync() == original, 'put back');
     assert(tests.isNotEmpty, 'something ran');
     return outcome;
+  }
+
+  /// The quick tests first, because most mutants end there.
+  static List<List<String>> _batches(List<String> tests) {
+    bool quick(String test) => _quick.any(test.startsWith);
+    return [
+      for (final batch in [
+        tests.where(quick).toList(),
+        tests.where((t) => !quick(t)).toList(),
+      ])
+        if (batch.isNotEmpty) batch,
+    ];
   }
 
   Future<Outcome> _test(List<String> tests) async {
@@ -90,11 +109,16 @@ class Workspace {
     final int code = await process.exitCode;
     timer.cancel();
     final text = '${await output}${await errors}';
+    // A stopped run of Flutter ends like one that passed. Tests that never
+    // end are noticed, so the mutant counts as found.
+    if (late) {
+      return Outcome.killed;
+    }
     if (code == 0) {
       return Outcome.survived;
     }
     assert(code != 0, 'a failure');
-    assert(!late || code != 0, 'a stopped run fails');
+    assert(text.isNotEmpty, 'a report');
     return text.contains('Compilation failed')
         ? Outcome.invalid
         : Outcome.killed;

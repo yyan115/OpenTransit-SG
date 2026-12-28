@@ -59,6 +59,9 @@ void main() {
     final String inText = jsonEncode(['"${'[' * _deepest * _twice}']);
     expect(tryDecodeJson(inText), isNotNull);
     expect(tryDecodeJson('["",${_nested(_deepest)}]'), isNull);
+    expect(tryDecodeJson('[[],${_nested(_deepest)}]'), isNull);
+    final String odd = jsonEncode(['"${'[' * (_deepest * _twice - 1)}']);
+    expect(tryDecodeJson(odd), isNotNull);
     expect(tryDecodeJson('["\\\\",${_nested(_deepest)}]'), isNull);
   });
 

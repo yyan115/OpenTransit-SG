@@ -17,6 +17,7 @@ import 'package:opentransit_sg/data/user_data.dart';
 import 'package:opentransit_sg/domain/alert_request.dart';
 import 'package:opentransit_sg/domain/favourites.dart';
 import 'package:opentransit_sg/domain/settings.dart';
+import 'package:opentransit_sg/main.dart' show alertMain;
 import 'package:opentransit_sg/ui/app.dart';
 import 'package:opentransit_sg/ui/app_model.dart';
 import 'package:opentransit_sg/ui/arrival_chip.dart';
@@ -193,12 +194,8 @@ void _travelFeatures() {
     tester,
   ) async {
     await _town(tester);
-    await _search(tester, 'Town');
-    await tester.scrollUntilVisible(
-      find.text('Town Mall'),
-      scrollStep,
-      scrollable: find.byType(Scrollable).last,
-    );
+    await _search(tester, 'Mall');
+    await until(tester, find.text('Town Mall'));
     await back(tester);
     await tap(tester, find.byIcon(Icons.alt_route));
     await tap(tester, find.text('Choose a destination').first);
@@ -231,6 +228,8 @@ void _alertFeatures() {
     final DeviceServices phone = town.model.services.device;
     await phone.home.setShortcuts({townStops[1]: 'Town Stop 2'});
     // The widget is filled by the alert service, which runs without a screen.
+    // It starts this function of main.dart, which has to be in the test app.
+    expect(alertMain, isNotNull);
     expect(
       await phone.alerts.start(const WidgetRequest('83139').encode()),
       isTrue,

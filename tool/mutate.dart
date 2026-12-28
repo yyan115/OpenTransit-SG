@@ -16,6 +16,7 @@ const int _failure = 1;
 const int _defaultJobs = 2;
 const int _count = 2;
 const String _report = 'build/mutation';
+final RegExp _position = RegExp(r':\d+ ');
 final RegExp _hunk = RegExp(r'^@@ .* \+(\d+)(?:,(\d+))? @@');
 
 Future<void> main(List<String> arguments) async {
@@ -57,15 +58,31 @@ Future<List<Mutant>> _chosen(Map<String, String> options) async {
   final List<Mutant> mutants = [
     for (final file in files) ...mutantsOf(file, File(file).readAsStringSync()),
   ];
+  final String? again = options['--recheck'];
   final String? only = options['--only'];
   if (only != null) {
     return mutantsOf(only, File(only).readAsStringSync());
+  }
+  if (again != null) {
+    return _among(mutants, again);
   }
   final String? base = options['--changed'];
   return _shard(
     base == null ? mutants : await _narrowed(mutants, base),
     options['--shard'],
   );
+}
+
+/// The mutants that a list of survivors names, wherever their lines moved.
+List<Mutant> _among(List<Mutant> mutants, String list) {
+  final Set<String> wanted = {
+    for (final String line in File(list).readAsLinesSync())
+      line.replaceFirst(_position, ' '),
+  };
+  return [
+    for (final Mutant m in mutants)
+      if (wanted.contains('$m'.replaceFirst(_position, ' '))) m,
+  ];
 }
 
 Future<List<Mutant>> _narrowed(List<Mutant> mutants, String base) async {

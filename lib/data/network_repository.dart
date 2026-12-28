@@ -157,7 +157,6 @@ TransitNetwork withPaths(TransitNetwork lta, TransitNetwork map) {
 }
 
 ServicePattern? _bestMatch(ServicePattern pattern, TransitNetwork map) {
-  final Set<String> codes = {for (final stop in pattern.stops) stop.stopCode};
   ServicePattern? best;
   var bestScore = 0;
   for (final ServicePattern candidate in map.patternsOf(pattern.service)) {
@@ -165,7 +164,7 @@ ServicePattern? _bestMatch(ServicePattern pattern, TransitNetwork map) {
     var last = 0;
     for (final RouteStop stop in candidate.stops) {
       final int at = pattern.indexOf(stop.stopCode, from: last);
-      if (codes.contains(stop.stopCode) && at != notFound) {
+      if (at != notFound) {
         score++;
         last = at;
       }

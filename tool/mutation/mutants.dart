@@ -230,7 +230,11 @@ class _Finder extends RecursiveAstVisitor<void> {
   void visitExpressionStatement(ExpressionStatement node) {
     final Expression inner = node.expression;
     final Expression call = inner is AwaitExpression ? inner.expression : inner;
-    if (call is MethodInvocation || call is FunctionExpressionInvocation) {
+    // The methods of State that a widget extends do nothing.
+    final bool empty =
+        call is MethodInvocation && call.target is SuperExpression;
+    if (!empty &&
+        (call is MethodInvocation || call is FunctionExpressionInvocation)) {
       _add(node, 'skip call', ';');
     }
     super.visitExpressionStatement(node);

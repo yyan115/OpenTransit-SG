@@ -27,11 +27,25 @@ class CoverageMap {
   }
 
   /// Test files that run any line from [first] to [last] of [file].
-  List<String> testsFor(String file, int first, int last) => [
-    for (final MapEntry<String, Set<int>> test
-        in (_lines[file] ?? const <String, Set<int>>{}).entries)
-      if (test.value.any((line) => line >= first && line <= last)) test.key,
-  ]..sort();
+  ///
+  /// A constant and a field are read elsewhere and have no line that runs, so
+  /// for those every test of the file is used, or every test there is.
+  List<String> testsFor(String file, int first, int last) {
+    final Map<String, Set<int>> ofFile =
+        _lines[file] ?? const <String, Set<int>>{};
+    final List<String> close = [
+      for (final MapEntry<String, Set<int>> test in ofFile.entries)
+        if (test.value.any((line) => line >= first && line <= last)) test.key,
+    ];
+    final List<String> chosen = close.isNotEmpty ? close : ofFile.keys.toList();
+    assert(chosen.length >= close.length, 'no test is left out');
+    assert(chosen.toSet().length == chosen.length, 'each test once');
+    return (chosen.isNotEmpty ? chosen : _all())..sort();
+  }
+
+  List<String> _all() => {
+    for (final Map<String, Set<int>> tests in _lines.values) ...tests.keys,
+  }.toList();
 }
 
 /// Every test file under [folder].
