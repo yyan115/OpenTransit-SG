@@ -83,6 +83,7 @@ void main() {
     expect(find.text('Location is not available'), findsNothing);
     expect(find.textContaining('Demo data'), findsNothing);
     expect(find.textContaining('Saved LTA'), findsNothing);
+    expect(find.textContaining('from OpenStreetMap'), findsNothing);
     await unmount(tester);
   });
 

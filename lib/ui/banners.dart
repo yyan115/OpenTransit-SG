@@ -26,20 +26,18 @@ class InfoBanner extends StatelessWidget {
     assert(detail == null || detail != message, 'the detail adds something');
     assert(message.isNotEmpty, 'a message');
     final ColorScheme colors = Theme.of(context).colorScheme;
-    return Semantics(
-      container: true,
-      child: ColoredBox(
-        color: colors.secondaryContainer,
-        child: Padding(
-          padding: const EdgeInsets.all(_padding),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, color: colors.onSecondaryContainer),
-              const SizedBox(width: _padding),
-              Expanded(child: _text(context, colors.onSecondaryContainer)),
-            ],
-          ),
+    // Each banner is an item of a list, which screen readers take as a group.
+    return ColoredBox(
+      color: colors.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(_padding),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: colors.onSecondaryContainer),
+            const SizedBox(width: _padding),
+            Expanded(child: _text(context, colors.onSecondaryContainer)),
+          ],
         ),
       ),
     );

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:opentransit_sg/domain/arrival.dart';
 import 'package:opentransit_sg/domain/failure.dart';
 import 'package:opentransit_sg/domain/favourites.dart';
@@ -142,6 +144,9 @@ class FakeHomeScreen implements HomeScreenPort {
   String? widget;
   Map<String, String> shortcuts = {};
 
+  /// A launcher that has not answered yet, when set.
+  Completer<void>? held;
+
   @override
   Future<void> showOnWidget(String content) async {
     widget = content;
@@ -150,6 +155,7 @@ class FakeHomeScreen implements HomeScreenPort {
   @override
   Future<void> setShortcuts(Map<String, String> stops) async {
     shortcuts = stops;
+    await held?.future;
   }
 }
 

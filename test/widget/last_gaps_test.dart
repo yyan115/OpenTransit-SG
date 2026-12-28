@@ -27,13 +27,6 @@ const Duration _soon = Duration(minutes: 3);
 const List<double> _steps = [12, 24, 36];
 const int _bytes = 4;
 
-/// Notices that never arrive.
-class _Silent implements NoticeSource {
-  @override
-  Future<List<ServiceNotice>> notices() =>
-      Completer<List<ServiceNotice>>().future;
-}
-
 /// A position that comes when the test says so.
 class _Later extends FakeLocation {
   final Completer<GeoPoint?> answer = Completer();
@@ -110,13 +103,14 @@ void main() {
   testWidgets('[DATA-3] the screens are told when parts have loaded', (
     tester,
   ) async {
-    final app = Harness()..noticeSource = _Silent();
+    // A launcher that is slow to take the shortcuts holds nothing back.
+    final app = Harness();
+    app.home.held = Completer<void>();
     final List<bool> seen = [];
     app.model.addListener(() => seen.add(app.model.network != null));
     unawaited(app.model.load());
     await tester.pump();
-    expect(seen.first, isFalse);
-    expect(seen.last, isTrue);
+    expect(seen, [false, true]);
   });
 
   testWidgets('[HOME-3] a map without its layers yet is left alone', (
