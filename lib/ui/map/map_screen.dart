@@ -257,7 +257,8 @@ class _MapScreenState extends State<MapScreen> {
     final AppModel app = AppScope.of(context);
     final GeoPoint? here = await app.services.device.location.current();
     final MapLayers? layers = _layers;
-    if (here == null || layers == null || !mounted) {
+    // A slow phone can be asked before the map has its layers.
+    if (here == null || layers == null || !layers.ready || !mounted) {
       return;
     }
     await layers.me(pointShape(here));

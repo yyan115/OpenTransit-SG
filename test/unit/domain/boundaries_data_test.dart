@@ -23,6 +23,7 @@ const int _twice = 2;
 const int _checks = 180;
 const int _busEvery = 20;
 const int _rideEvery = 10;
+const int _rideChecks = 1080;
 
 /// Longitude steps of the sample town, 400 m each.
 const int _end = 3;
@@ -86,6 +87,7 @@ void main() {
     );
     expect(ride([1, 1]), isNull);
     expect(ride([1, 0]), isNull);
+    expect(ride([-1, 1]), isNull);
     expect(ride([0, 1]), isA<RideRequest>());
   });
 
@@ -227,6 +229,44 @@ void main() {
     expect(journey.legs.single.boardCode, stopA);
     expect(journey.stopCount, _ridden);
   });
+
+  test('[TRIP-1] a cheaper way found later replaces the first', () {
+    final List<String> codes = [stopA, for (var i = 0; i < _many; i++) 'x$i'];
+    final network = TransitNetwork(
+      [
+        stopAt(stopA, 0),
+        for (var i = 0; i < _many; i++) stopAt('x$i', _nine + i, north: _nine),
+        stopAt(stopB, 1),
+        stopAt(stopC, _nine),
+      ],
+      [
+        patternOf('5', [...codes, stopB, stopC]),
+      ],
+    );
+    final Journey journey = JourneyPlanner(network)
+        .plan(pointAt(0), pointAt(_nine))
+        .single;
+    expect(journey.legs.single.boardCode, stopB);
+  });
+
+  test('[TRIP-1] a leg counts the stops between its ends', () {
+    final ServicePattern pattern = patternOf('5', [stopA, stopB, stopC, stopD]);
+    expect(Leg(pattern, 1, _end).stopCount, _ridden);
+  });
+
+  test(
+    '[TRIP-2] a ride without a position is given up after a while',
+    () async {
+      final watch = RideWatch(
+        RideTracker(sampleNetwork(), sampleNetwork().patterns.first, 0, _end),
+        FakeLocation(),
+        wait: (duration) async {},
+      );
+      final List<RideEvent> events = await watch.follow().toList();
+      expect(events.last, isA<RideGaveUp>());
+      expect(events, hasLength(_rideChecks + 1));
+    },
+  );
 
   test('[TRIP-1] stops further than 600 m are not walked to', () {
     BusStop stop(String code, double degrees) =>

@@ -68,6 +68,10 @@ class FakeMap extends MapLibrePlatform {
     Map<String, dynamic> geojson,
   ) async {
     _fail();
+    // The map of a phone refuses a source that was never added.
+    if (!sources.containsKey(sourceId)) {
+      throw PlatformException(code: 'SOURCE_NOT_FOUND');
+    }
     sources[sourceId] = geojson;
   }
 

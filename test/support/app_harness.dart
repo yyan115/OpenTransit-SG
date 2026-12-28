@@ -29,8 +29,11 @@ class Harness {
   /// Used in place of [location] when set before the first screen.
   LocationPort? locationPort;
 
+  /// Used in place of [notices] when set before the first screen.
+  NoticeSource? noticeSource;
+
   late final AppServices services = AppServices(
-    DataServices(arrivals, network, notices, store),
+    DataServices(arrivals, network, noticeSource ?? notices, store),
     DeviceServices(locationPort ?? location, alerts, home, files),
     BuildInfo(
       isDemo: isDemo,

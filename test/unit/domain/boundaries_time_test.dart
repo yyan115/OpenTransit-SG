@@ -106,6 +106,10 @@ void main() {
     );
   });
 
+  test('[STOP-3] a time with a minus sign is no time', () {
+    expect(parseHhmm('12-1'), isNull);
+  });
+
   test('[STOP-1] a bus has left a minute after its time', () {
     expect(countdown(monday.subtract(_departed), monday), isA<Departed>());
     expect(countdown(monday.subtract(_stillThere), monday), isA<Arriving>());

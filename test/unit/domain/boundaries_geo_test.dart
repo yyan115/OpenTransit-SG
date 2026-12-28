@@ -47,7 +47,13 @@ const int _many = 20;
 
 /// A road that runs twice as far east as north, at the latitude of halves.
 const GeoPoint _far = GeoPoint(62, 4);
-const GeoPoint _offRoad = GeoPoint(61, 0);
+const GeoPoint _offRoad = GeoPoint(61, 4);
+const double _threeQuarters = 0.75;
+
+/// The distance to a point a quarter of the way round the earth.
+const GeoPoint _quarter = GeoPoint(60, 90);
+const double _quarterMetres = 10007557;
+const double _wide = 100;
 
 GeoPoint _away(double metres, [double bearing = _east]) =>
     offset(_here, metres, bearing);
@@ -175,8 +181,12 @@ void main() {
     final road = GeoPath(const [_low, _far]);
     expect(
       road.distanceAlong(_offRoad),
-      closeTo(road.length * _share, _step),
+      closeTo(road.length * _threeQuarters, _step),
     );
+  });
+
+  test('[MAP-2] a long way over the globe is measured', () {
+    expect(distanceMetres(_origin, _quarter), closeTo(_quarterMetres, _wide));
   });
 
   test('[TRIP-2] a ride of one stop waits where it starts', () {

@@ -346,5 +346,35 @@
     "operator": "flip",
     "line": "const new(this.stopCode, {this.active = true, super.key});",
     "reason": "Every card is given the value"
+  },
+  {
+    "file": "lib/ui/map/map_layers.dart",
+    "operator": "one more",
+    "line": "circleStrokeWidth: 1,",
+    "reason": "It changes only how the map looks"
+  },
+  {
+    "file": "lib/ui/map/map_style.dart",
+    "operator": "one more",
+    "line": "const int _buildingMinZoom = 14;",
+    "reason": "It changes only how the map looks"
+  },
+  {
+    "file": "lib/ui/map/map_style.dart",
+    "operator": "one more",
+    "line": "'text-halo-width': 1,",
+    "reason": "It changes only how the map looks"
+  },
+  {
+    "file": "lib/domain/favourites.dart",
+    "operator": "one more",
+    "line": "static const int _otherRank = 2;",
+    "reason": "Only the order of the ranks is read"
+  },
+  {
+    "file": "lib/ui/trips_screen.dart",
+    "operator": "never",
+    "line": "if (result == null || !mounted) {",
+    "reason": "The screen stays while the search is over it"
   }
 ]

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentransit_sg/data/bundled_network.dart';
@@ -33,9 +34,11 @@ const Duration _between = Duration(minutes: 7);
 const int _unauthorised = 401;
 const int _forbidden = 403;
 const int _far = 5;
+const int _manyStops = 60;
 const Duration _hour = Duration(hours: 1);
 const Duration _overADay = Duration(days: 1, seconds: 1);
 const Duration _underADay = Duration(hours: 23);
+const Duration _aDay = Duration(days: 1);
 
 /// One service on a long straight road with its stop near the far end.
 TransitNetwork _road() {
@@ -75,6 +78,27 @@ void main() {
     for (final gap in gaps) {
       expect(gap, inInclusiveRange(_shortest, _longest));
     }
+  });
+
+  test('[DATA-3] demo gaps run from five to thirteen minutes', () async {
+    final List<BusStop> stops = [
+      for (var i = 0; i < _manyStops; i++) stopAt('s$i', i),
+    ];
+    final network = FakeNetwork(
+      value: TransitNetwork(stops, [
+        patternOf('5', [for (final s in stops) s.code]),
+      ]),
+    );
+    final source = DemoSource(network, clock: fixedClock);
+    final Set<int> gaps = {};
+    for (final stop in stops) {
+      final List<Arrival> buses = (await source.arrivals(stop.code)).arrivals;
+      final bool _ = gaps.add(
+        buses[1].timing.eta.difference(buses.first.timing.eta).inMinutes,
+      );
+    }
+    expect(gaps.reduce(min), _shortest);
+    expect(gaps.reduce(max), _longest);
   });
 
   test('[DATA-3] demo buses differ in load, deck and access', () async {
@@ -181,7 +205,11 @@ void main() {
   });
 
   test('[DATA-3] saved LTA data is used for a day', () async {
-    for (final (age, asks) in const [(_underADay, false), (_overADay, true)]) {
+    for (final (age, asks) in const [
+      (_underADay, false),
+      (_aDay, true),
+      (_overADay, true),
+    ]) {
       var calls = 0;
       final store = MemoryStore();
       await store.write(

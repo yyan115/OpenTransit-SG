@@ -91,6 +91,12 @@ void main() {
     expect(distanceMetres(ring[0], ring[1]), closeTo(_width, _metres));
     expect(distanceMetres(ring[1], ring[_two]), closeTo(_length, _metres));
     expect(ring.first, ring.last);
+    // Heading east, the first corner is on the left, which is north.
+    expect(ring[0].latitude, greaterThan(ring[1].latitude));
+    expect(
+      distanceMetres(ring[_two], ring[_two + 1]),
+      closeTo(_width, _metres),
+    );
     final GeoPoint middle = interpolate(ring[0], ring[_two], _midway);
     expect(distanceMetres(middle, pointAt(0)), lessThan(_metres));
     expect(bearingDegrees(ring[1], ring[_two]), closeTo(_west, _degree));
