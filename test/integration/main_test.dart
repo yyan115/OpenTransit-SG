@@ -49,6 +49,13 @@ void main() {
         await tester.pump();
       }
       expect(find.text('No favourite stops yet'), findsOneWidget);
+      // Without a key the notices fail, and the log of that is written before
+      // the folder goes away.
+      final log = File('${folder.path}/data/log.txt');
+      for (var i = 0; i < _turns && !log.existsSync(); i++) {
+        await tester.runAsync(pumpEventQueue);
+      }
+      expect(log.existsSync(), isTrue);
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle();
       // The app keeps its model as long as the process runs.
