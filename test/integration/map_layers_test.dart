@@ -154,11 +154,13 @@ void main() {
     final Harness app = _harness();
     app.location.fixes = [pointAt(0)];
     final FakeMap map = await _open(tester, app);
-    map.failure = mapClosed;
-    await tester.tap(find.byTooltip('Zoom in'));
-    await tester.tap(find.byTooltip('Centre on my location'));
-    await _wait(tester);
-    expect(tester.takeException(), isNull);
+    for (final String code in mapClosed) {
+      map.failure = code;
+      await tester.tap(find.byTooltip('Zoom in'));
+      await tester.tap(find.byTooltip('Centre on my location'));
+      await _wait(tester);
+      expect(tester.takeException(), isNull);
+    }
     final layers = MapLayers(
       MapLibreMapController(
         maplibrePlatform: map,

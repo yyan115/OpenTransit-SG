@@ -21,14 +21,14 @@ const double _routeWidth = 4;
 const double _stopMinZoom = 13;
 
 /// What the plugin answers when the map was closed while a call was on its way.
-const String mapClosed = 'MAP_NOT_READY';
+const Set<String> mapClosed = {'MAP_NOT_READY', 'MAP_DISPOSED'};
 
 /// Runs a call of the map, and does nothing when the map is gone.
 Future<void> _unlessClosed(Future<void> Function() call) async {
   try {
     await call();
   } on PlatformException catch (failure) {
-    if (failure.code != mapClosed) {
+    if (!mapClosed.contains(failure.code)) {
       rethrow;
     }
   }
