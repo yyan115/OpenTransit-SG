@@ -1,0 +1,6 @@
+{
+  "file": "lib/ui/home_screen.dart",
+  "find": "tooltip: text.search,",
+  "replace": "",
+  "test": "test/widget/accessibility_test.dart"
+}

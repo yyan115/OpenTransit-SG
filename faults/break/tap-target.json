@@ -1,0 +1,6 @@
+{
+  "file": "lib/ui/about_screen.dart",
+  "find": "for (final notice in notices)",
+  "replace": "GestureDetector(\n            onTap: () {},\n            child: const SizedBox.square(dimension: 8, child: Text('x')),\n          ),\n          for (final notice in notices)",
+  "test": "test/widget/accessibility_test.dart"
+}

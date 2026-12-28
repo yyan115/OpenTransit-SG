@@ -1,0 +1,6 @@
+{
+  "file": "lib/data/debug_log.dart",
+  "find": "$event',",
+  "replace": "$event stop 83139',",
+  "test": "test/unit/data/repository_test.dart"
+}

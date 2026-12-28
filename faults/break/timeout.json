@@ -1,0 +1,6 @@
+{
+  "file": "lib/data/http_get.dart",
+  "find": "return await _send(client, uri, headers).timeout(requestTimeout);",
+  "replace": "return await _send(client, uri, headers);",
+  "test": "test/unit/data/boundaries_test.dart"
+}

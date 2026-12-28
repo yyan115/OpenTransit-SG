@@ -1,0 +1,2 @@
+package: io.github.yyan115.opentransitsg
+uses-permission: name='android.permission.READ_PHONE_STATE'

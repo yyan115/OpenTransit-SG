@@ -1,0 +1,6 @@
+{
+  "file": "lib/domain/json.dart",
+  "find": "if (_depth(text) > maxJsonDepth) {",
+  "replace": "if (text.isEmpty) {",
+  "test": "test/unit/domain/boundaries_data_test.dart"
+}

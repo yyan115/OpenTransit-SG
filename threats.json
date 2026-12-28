@@ -1,0 +1,72 @@
+[
+  {
+    "threat": "Somebody on the network reads or changes the traffic",
+    "mitigation": "Connections use TLS only and Android refuses traffic without it",
+    "check": "PRIV-1"
+  },
+  {
+    "threat": "A server answer is damaged, huge or deeply nested",
+    "mitigation": "Size, depth and field limits refuse it",
+    "check": "DATA-4"
+  },
+  {
+    "threat": "A server never answers or keeps failing",
+    "mitigation": "A timeout, a few retries with backoff and jitter and a saved copy",
+    "check": "DATA-2"
+  },
+  {
+    "threat": "A backup file is made to harm the app",
+    "mitigation": "Backups have a length limit and every field is checked",
+    "check": "EXTRA-3"
+  },
+  {
+    "threat": "Another app starts parts of this app",
+    "mitigation": "No component is exported apart from the launcher screen",
+    "check": "tool/checks/repository.dart"
+  },
+  {
+    "threat": "Another app sends a made up alert or widget request",
+    "mitigation": "Requests are decoded with limits and unknown ones are dropped",
+    "check": "DATA-4"
+  },
+  {
+    "threat": "The position of the rider leaves the phone",
+    "mitigation": "No code sends it and only the LTA client opens connections",
+    "check": "tool/checks/network.dart"
+  },
+  {
+    "threat": "Android copies the data of the app to a cloud",
+    "mitigation": "Backup and device transfer are turned off",
+    "check": "tool/checks/repository.dart"
+  },
+  {
+    "threat": "A library with a known weakness is used",
+    "mitigation": "Versions are locked and the advisory database is asked on every change",
+    "check": "tool/vulnerabilities.dart"
+  },
+  {
+    "threat": "A library of Google services enters the build",
+    "mitigation": "The release app and its libraries are read on every change",
+    "check": "tool/apk.dart"
+  },
+  {
+    "threat": "A changed GitHub action takes over a build",
+    "mitigation": "Actions are pinned by their commit and jobs get the least permissions",
+    "check": "tool/checks/repository.dart"
+  },
+  {
+    "threat": "The signing key is stolen or lost",
+    "mitigation": "It stays outside the repository and in the secrets of GitHub",
+    "check": "tool/checks/secrets.dart"
+  },
+  {
+    "threat": "A secret is committed by mistake",
+    "mitigation": "Every file is read for keys and GitHub refuses known secrets on push",
+    "check": "tool/checks/secrets.dart"
+  },
+  {
+    "threat": "The error log shows where the rider goes",
+    "mitigation": "The log holds names of failures and times only",
+    "check": "PRIV-1"
+  }
+]

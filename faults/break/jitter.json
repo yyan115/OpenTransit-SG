@@ -1,0 +1,6 @@
+{
+  "file": "lib/data/lta_client.dart",
+  "find": "_random.nextInt(ceiling) + 1",
+  "replace": "ceiling ~/ 2",
+  "test": "test/unit/data/boundaries_test.dart"
+}

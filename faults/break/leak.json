@@ -1,0 +1,6 @@
+{
+  "file": "lib/ui/live_board.dart",
+  "find": "_model.dispose();\n    super.dispose();",
+  "replace": "super.dispose();",
+  "test": "test/integration/interface_test.dart"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "lib/data/lta_client.dart",
+  "find": "const int maxAttempts = 3;",
+  "replace": "const int maxAttempts = 30;",
+  "test": "test/unit/data/boundaries_test.dart"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "lib/data/lta_client.dart",
+  "find": "(1 << (attempt - 1))",
+  "replace": "1",
+  "test": "test/unit/data/boundaries_test.dart"
+}

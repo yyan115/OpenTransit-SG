@@ -1,0 +1,6 @@
+{
+  "file": "lib/ui/stop_screen.dart",
+  "find": "  Widget build(BuildContext context) {",
+  "replace": "  Widget build(BuildContext context) {\n    if (stopCode.isNotEmpty) {\n      throw StateError('planted');\n    }",
+  "test": "test/widget/robustness_test.dart"
+}

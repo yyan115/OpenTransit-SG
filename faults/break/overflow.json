@@ -1,0 +1,6 @@
+{
+  "file": "lib/ui/about_screen.dart",
+  "find": "for (final notice in notices)",
+  "replace": "const Row(children: [SizedBox(width: 500, height: 8)]),\n          for (final notice in notices)",
+  "test": "test/widget/accessibility_test.dart"
+}
