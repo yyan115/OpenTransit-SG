@@ -20,6 +20,7 @@ import '../support/sample.dart';
 const Duration _soon = Duration(minutes: 3);
 const Duration _frame = Duration(milliseconds: 100);
 const Duration _half = Duration(seconds: 10);
+const Duration _long = Duration(seconds: 41);
 const int _frames = 4;
 const double _metres = 0.6;
 const double _length = 12;
@@ -168,6 +169,48 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets('[MAP-1] a hidden map rests until it is shown again', (
+    tester,
+  ) async {
+    final Harness app = _harness();
+    final map = FakeMap.install();
+    final shown = ValueNotifier<bool>(true);
+    addTearDown(shown.dispose);
+    await app.pumpScreen(
+      tester,
+      ValueListenableBuilder<bool>(
+        valueListenable: shown,
+        builder: (context, active, _) => MapScreen(active: active),
+      ),
+    );
+    map.loadStyle();
+    await _wait(tester);
+    map.tap(stopsLayer, stopD);
+    await _wait(tester);
+    shown.value = false;
+    await tester.pump();
+    final int asked = app.arrivals.asked.length;
+    await tester.pump(_long);
+    expect(app.arrivals.asked, hasLength(asked));
+    await unmount(tester);
+  });
+
+  testWidgets('[MAP-3] a tap on the position leaves the bus followed', (
+    tester,
+  ) async {
+    final FakeMap map = await _open(tester, _harness());
+    map.tap(stopsLayer, stopD);
+    await _wait(tester);
+    await tester.tap(find.text('Follow'));
+    await _wait(tester);
+    map.tap('me', 'here');
+    await _wait(tester);
+    expect(find.text('Stop following'), findsOneWidget);
+    expect(map.added, [stopsLayer, 'route', busLayer, 'me']);
+    expect(map.features('route'), isNotEmpty);
+    await unmount(tester);
+  });
+
   testWidgets('[HOME-3] the position of the phone is drawn', (tester) async {
     final Harness app = _harness();
     app.location.fixes = [pointAt(0)];
@@ -195,9 +238,13 @@ void main() {
           child: const MapScreen(),
         ),
       );
-      final style = map.created['styleString'] as String;
-      expect(style, contains('"$land"'));
-      expect(style, contains('"$label"'));
+      final style = jsonDecode(
+        map.created['styleString'] as String,
+      ) as Map<String, Object?>;
+      final background =
+          (style['layers']! as List<Object?>).first! as Map<String, Object?>;
+      expect(background['paint'], {'background-color': land});
+      expect(jsonEncode(style), contains('"$label"'));
       await unmount(tester);
     }
   });

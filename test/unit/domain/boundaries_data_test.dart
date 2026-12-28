@@ -60,6 +60,7 @@ void main() {
     expect(tryDecodeJson(inText), isNotNull);
     expect(tryDecodeJson('["",${_nested(_deepest)}]'), isNull);
     expect(tryDecodeJson('[[],${_nested(_deepest)}]'), isNull);
+    expect(tryDecodeJson('["a",${_nested(_deepest)}]'), isNull);
     final String odd = jsonEncode(['"${'[' * (_deepest * _twice - 1)}']);
     expect(tryDecodeJson(odd), isNotNull);
     expect(tryDecodeJson('["\\\\",${_nested(_deepest)}]'), isNull);
@@ -136,6 +137,7 @@ void main() {
   test('[HOME-1] services sort by number and then by letter', () {
     expect([..._inOrder.reversed]..sort(compareServices), _inOrder);
     expect(compareServices('CT8', '#1'), isPositive);
+    expect(compareServices('#1', 'CT8'), isNegative);
     expect(compareServices('#1', '5'), isPositive);
     expect(compareServices('5', '#1'), isNegative);
     expect(compareServices('10', '10A'), isNegative);
@@ -189,6 +191,7 @@ void main() {
     final ServicePattern second = patternOf('6', [stopB, stopC]);
     final journey = Journey([Leg(first, 0, 1), Leg(second, 0, 1)], 0);
     expect(JourneyPlanner.cost(journey), _ridden * _oneStop + _oneChange);
+    expect(journey.timetableMinutes, _twice * minutesBetweenStops);
   });
 
   test('[TRIP-1] a change can be to the first stop of a route', () {

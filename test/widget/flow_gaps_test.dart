@@ -13,6 +13,7 @@ import 'package:opentransit_sg/domain/transit.dart';
 import 'package:opentransit_sg/platform/android_bridge.dart';
 import 'package:opentransit_sg/ui/home_screen.dart';
 import 'package:opentransit_sg/ui/journey_screen.dart';
+import 'package:opentransit_sg/ui/service_screen.dart';
 import 'package:opentransit_sg/ui/settings_screen.dart';
 import 'package:opentransit_sg/ui/stop_screen.dart';
 import 'package:opentransit_sg/ui/trips_screen.dart';
@@ -197,6 +198,44 @@ void main() {
     final BundledData read = parseBundle(jsonEncode({...data, 'stops': rows}));
     expect(read.network.stops.keys, isNot(contains('')));
     expect(read.network.stops.keys, isNot(contains('9')));
+  });
+
+  test('[DATA-3] a saved copy without stops is not used', () async {
+    final store = MemoryStore();
+    await store.write(
+      networkCacheName,
+      jsonEncode({
+        'fetched': monday.toIso8601String(),
+        'stops': <Object>[],
+        'routes': [
+          {
+            'ServiceNo': '5',
+            'Direction': 1,
+            'BusStopCode': '1',
+            'StopSequence': 1,
+          },
+        ],
+      }),
+    );
+    final repository = NetworkRepository(
+      () async => parseBundle(bundle),
+      store,
+      clock: fixedClock,
+    );
+    expect((await repository.network()).stops, isNotEmpty);
+    expect(repository.origin, NetworkOrigin.bundled);
+  });
+
+  testWidgets('[STOP-3] a service opens on its first direction', (
+    tester,
+  ) async {
+    final app = Harness();
+    await app.pumpScreen(tester, const ServiceScreen('1'));
+    expect(find.text('To Stop $stopD'), findsOneWidget);
+    expect(find.text('To Stop $stopA'), findsOneWidget);
+    final first =
+        tester.widgetList<ListTile>(find.byType(ListTile)).first.title! as Text;
+    expect(first.data, 'Stop $stopA');
   });
 
   test('[DATA-3] a saved copy without routes is not used', () async {

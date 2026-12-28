@@ -82,6 +82,42 @@ void main() {
     expect(find.text('An alert is running'), findsNothing);
     expect(find.text('Location is not available'), findsNothing);
     expect(find.textContaining('Demo data'), findsNothing);
+    expect(find.textContaining('Saved LTA'), findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('[STOP-1] a board told to rest stops asking', (tester) async {
+    final app = Harness();
+    final shown = ValueNotifier<bool>(true);
+    addTearDown(shown.dispose);
+    await app.pumpScreen(
+      tester,
+      ValueListenableBuilder<bool>(
+        valueListenable: shown,
+        builder: (context, active, _) => LiveBoard(
+          stopCode: stopA,
+          active: active,
+          builder: (context, model) => const SizedBox(),
+        ),
+      ),
+    );
+    shown.value = false;
+    await tester.pump();
+    final int asked = app.arrivals.asked.length;
+    await tester.pump(_long);
+    expect(app.arrivals.asked, hasLength(asked));
+    await unmount(tester);
+  });
+
+  testWidgets('[STOP-1] a bus is read out in one sentence', (tester) async {
+    final app = Harness();
+    app.arrivals.answer = (stop) => boardOf(stop, [arrivalIn(_soon)]);
+    await app.pumpScreen(tester, const StopScreen(stopA));
+    final SemanticsHandle semantics = tester.ensureSemantics();
+    expect(find.bySemanticsLabel(RegExp('Double deck')), findsWidgets);
+    // The short marks on screen are not read out a second time.
+    expect(find.bySemanticsLabel(RegExp('DD')), findsNothing);
+    semantics.dispose();
     await unmount(tester);
   });
 

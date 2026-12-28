@@ -34,6 +34,9 @@ class FakeMap extends MapLibrePlatform {
   }
 
   final List<Object?> camera = [];
+
+  /// The sources in the order they were added.
+  final List<String> added = [];
   Map<String, dynamic> created = const {};
 
   @override
@@ -54,7 +57,10 @@ class FakeMap extends MapLibrePlatform {
     String sourceId,
     Map<String, dynamic> geojson, {
     String? promoteId,
-  }) async => sources[sourceId] = geojson;
+  }) async {
+    added.add(sourceId);
+    sources[sourceId] = geojson;
+  }
 
   @override
   Future<void> setGeoJsonSource(

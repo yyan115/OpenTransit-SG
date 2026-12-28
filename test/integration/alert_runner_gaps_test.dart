@@ -15,6 +15,7 @@ import '../support/sample.dart';
 
 const Duration _soon = Duration(minutes: 3);
 const Duration _gone = Duration(minutes: -5);
+const Duration _half = Duration(seconds: 30);
 const int _services = 9;
 const int _shown = 8;
 const int _past = 4;
@@ -67,13 +68,13 @@ void main() {
     expect((await _widget(app))['title'], 'Stop $stopA');
   });
 
-  testWidgets('[ALERT-1] a bus that is overdue is zero minutes away', (
+  testWidgets('[ALERT-1] a bus half a minute away is zero minutes away', (
     tester,
   ) async {
     final List<MethodCall> calls = _listen(tester);
     final app = Harness();
     app.arrivals.answer = (stop) =>
-        boardOf(stop, [arrivalIn(Duration.zero)], at: monday);
+        boardOf(stop, [arrivalIn(_half)], at: monday);
     app.now = monday;
     await app.model.load();
     final runner = AlertRunner(

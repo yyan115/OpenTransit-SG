@@ -340,5 +340,11 @@
     "operator": "never",
     "line": "final LtaClient? lta = demoBuild ? null : LtaClient(httpsGet, ltaKey);",
     "reason": "Test builds are not demo builds"
+  },
+  {
+    "file": "lib/ui/home_screen.dart",
+    "operator": "flip",
+    "line": "const new(this.stopCode, {this.active = true, super.key});",
+    "reason": "Every card is given the value"
   }
 ]

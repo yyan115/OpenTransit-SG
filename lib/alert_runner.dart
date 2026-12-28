@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -191,7 +192,7 @@ class AlertRunner {
     assert(arrival.trip.service.isNotEmpty, 'a service');
     assert(arrival.timing.eta.year > 0, 'a time');
     final Duration wait = arrival.timing.eta.difference(services.info.clock());
-    return wait.isNegative ? 0 : wait.inMinutes;
+    return math.max(0, wait.inMinutes);
   }
 
   Future<void> _status(String title, String body, [DateTime? until]) =>
