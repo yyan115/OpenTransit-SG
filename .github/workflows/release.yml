@@ -1,0 +1,83 @@
+name: Release
+
+# Builds the signed app of the version in pubspec.yaml and saves it as a draft release. The draft is published by hand.
+# It needs the secrets OPENTRANSIT_KEYSTORE_BASE64, OPENTRANSIT_KEYSTORE_PASSWORD and BUILD_DEFINES.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, the same as in pubspec.yaml
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/check.yml
+
+  release:
+    name: Draft release
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the version
+        run: |
+          grep -qx "version: $VERSION+[0-9]*" pubspec.yaml
+      - uses: ./.github/actions/setup
+        with:
+          android: 'true'
+      - name: Build the signed app
+        env:
+          KEYSTORE_BASE64: ${{ secrets.OPENTRANSIT_KEYSTORE_BASE64 }}
+          OPENTRANSIT_KEYSTORE_PASSWORD: ${{ secrets.OPENTRANSIT_KEYSTORE_PASSWORD }}
+          BUILD_DEFINES: ${{ secrets.BUILD_DEFINES }}
+        run: |
+          test -n "$KEYSTORE_BASE64"
+          test -n "$BUILD_DEFINES"
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          printf '%s' "$BUILD_DEFINES" > "$RUNNER_TEMP/defines.json"
+          OPENTRANSIT_KEYSTORE="$RUNNER_TEMP/release.jks" flutter build apk --release --split-per-abi \
+            --dart-define-from-file="$RUNNER_TEMP/defines.json"
+          rm "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/defines.json"
+      - name: Check the app and collect the files
+        run: |
+          mkdir dist
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            apk="build/app/outputs/flutter-apk/app-$abi-release.apk"
+            dart run tool/apk.dart "$apk" tool/limits.json
+            cp "$apk" "dist/opentransit-sg-$VERSION-$abi.apk"
+          done
+          dart run tool/sbom.dart "dist/opentransit-sg-$VERSION.cdx.json"
+          cd dist && sha256sum ./* > SHA256SUMS
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*.apk
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --draft --prerelease \
+            --title "OpenTransit SG $VERSION" --generate-notes

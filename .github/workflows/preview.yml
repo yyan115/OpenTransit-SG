@@ -1,0 +1,38 @@
+name: Preview
+
+# An app with real stops and routes and made up arrival times.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    name: Preview app
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          android: 'true'
+      - name: Build the app signed with the release key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.OPENTRANSIT_KEYSTORE_BASE64 }}
+          OPENTRANSIT_KEYSTORE_PASSWORD: ${{ secrets.OPENTRANSIT_KEYSTORE_PASSWORD }}
+        run: |
+          (umask 077 && printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks")
+          OPENTRANSIT_KEYSTORE="$RUNNER_TEMP/release.jks" flutter build apk --release --split-per-abi --dart-define=DEMO=true
+          rm "$RUNNER_TEMP/release.jks"
+          dart run tool/apk.dart build/app/outputs/flutter-apk/app-arm64-v8a-release.apk tool/limits.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-apk
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          retention-days: 30
+          if-no-files-found: error

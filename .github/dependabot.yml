@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 3
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 3
+    ignore:
+      # CodeQL reads Kotlin up to 2.4.2x, so a newer Kotlin would stop the code analysis.
+      - dependency-name: org.jetbrains.kotlin.android
+        versions: ['>=2.4.30']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 3
