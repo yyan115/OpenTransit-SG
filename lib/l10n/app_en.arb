@@ -1,0 +1,299 @@
+{
+  "@@locale": "en",
+  "appName": "OpenTransit SG",
+  "home": "Home",
+  "map": "Map",
+  "trips": "Trips",
+  "settings": "Settings",
+  "search": "Search",
+  "about": "About",
+  "favourites": "Favourites",
+  "nearby": "Nearby",
+  "findNearby": "Find stops near me",
+  "locationUnavailable": "Location is not available",
+  "noFavourites": "No favourite stops yet",
+  "addFavourite": "Add to favourites",
+  "removeFavourite": "Remove from favourites",
+  "groupAlways": "All day",
+  "groupMorning": "Morning",
+  "groupEvening": "Evening",
+  "demoBanner": "Demo data. Arrival times are made up.",
+  "bundledNetwork": "Stops and routes from OpenStreetMap",
+  "savedNetwork": "Saved LTA stops and routes",
+  "arriving": "Arr",
+  "minutes": "{n} min",
+  "@minutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "noEstimate": "No estimate available",
+  "notInOperation": "Not in operation",
+  "scheduled": "Timetable time",
+  "seats": "Seats available",
+  "standing": "Standing room",
+  "limited": "Limited standing",
+  "singleDeck": "Single deck",
+  "doubleDeck": "Double deck",
+  "bendyBus": "Bendy bus",
+  "wheelchair": "Wheelchair accessible",
+  "errorNoConnection": "No internet connection",
+  "errorTimedOut": "LTA did not answer in time",
+  "errorServer": "LTA returned an error",
+  "errorKeyRejected": "LTA refused the request",
+  "errorKeyMissing": "Live arrival times are not available",
+  "errorData": "LTA sent data that cannot be read",
+  "retry": "Try again",
+  "stopCode": "Stop {code}",
+  "@stopCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "firstBus": "First bus {time}",
+  "@firstBus": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lastBus": "Last bus {time}",
+  "@lastBus": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "frequency": "Every {range} min",
+  "@frequency": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "alertArrival": "Alert when near",
+  "alertLeave": "Alert when to leave",
+  "alertLastBus": "Remind before the last bus",
+  "alertSet": "Alert set",
+  "alertFailed": "The alert could not start",
+  "alertStop": "Stop alert",
+  "alertActive": "An alert is running",
+  "notifyArrivingTitle": "Bus {service} is near",
+  "@notifyArrivingTitle": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyArrivingText": "{n} min to stop {stop}",
+  "@notifyArrivingText": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyLeaveTitle": "Time to leave",
+  "notifyLeaveText": "Bus {service} reaches {stop} in {n} min",
+  "@notifyLeaveText": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "stop": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notifyLastTitle": "Last bus soon",
+  "notifyLastText": "Last bus {service} leaves {stop} at {time}",
+  "@notifyLastText": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "stop": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyNextStopTitle": "Get off at the next stop",
+  "notifyArrivedTitle": "This is your stop",
+  "watchingTitle": "Watching bus {service}",
+  "@watchingTitle": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "ridingTitle": "Riding bus {service}",
+  "@ridingTitle": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "stopsLeft": "{count} stops left",
+  "@stopsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alertExpired": "The bus did not come in time",
+  "route": "Route",
+  "towards": "To {name}",
+  "@towards": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHint": "Stop, service or place",
+  "noResults": "Nothing found",
+  "from": "From",
+  "to": "To",
+  "myLocation": "My location",
+  "chooseStart": "Choose a start",
+  "chooseDestination": "Choose a destination",
+  "journeyStops": "{count} stops",
+  "@journeyStops": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyMinutes": "About {n} min on the bus",
+  "@journeyMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "walkMetres": "{n} m walk",
+  "@walkMetres": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "changeAt": "Change to {service} at {stop}",
+  "@changeAt": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "boardAt": "Board at {stop}",
+  "@boardAt": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "alightAt": "Get off at {stop}",
+  "@alightAt": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "rideStart": "Start ride alert",
+  "direct": "Direct",
+  "oneChange": "One change",
+  "noJourneys": "No bus route found",
+  "follow": "Follow",
+  "stopFollowing": "Stop following",
+  "showRoute": "Show route on map",
+  "busMarker": "Bus {service}",
+  "@busMarker": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseService": "Choose a bus on the map",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "centreOnMe": "Centre on my location",
+  "theme": "Theme",
+  "themeSystem": "Same as phone",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "leadTime": "Alert lead time",
+  "leadMinutes": "{n} min before",
+  "@leadMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wheelchairOnly": "Only wheelchair accessible buses",
+  "backup": "Back up favourites",
+  "restore": "Restore a backup",
+  "backupDone": "Backup saved",
+  "backupFailed": "Backup was not saved",
+  "restoreDone": "Backup restored",
+  "restoreFailed": "The file is not a backup",
+  "saveLog": "Save the error log",
+  "logSaved": "Error log saved",
+  "licences": "Open source licences",
+  "dataSources": "Data sources",
+  "ltaNotice": "Contains information from LTA DataMall datasets accessed on {date} which is made available under the terms of the Singapore Open Data Licence version 1.0 https://data.gov.sg/open-data-licence",
+  "@ltaNotice": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "osmNotice": "Map data, routes and places from OpenStreetMap contributors, accessed on {date}, under the Open Database Licence",
+  "@osmNotice": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tileNotice": "Map tiles by Protomaps",
+  "independent": "This app is independent. LTA does not make or endorse it.",
+  "privacy": "No ads, no accounts and no tracking. The app contacts only LTA.",
+  "disruptions": "Disruptions",
+  "trainDisruption": "Train disruption",
+  "floodAlert": "Flood alert",
+  "close": "Close",
+  "cancel": "Cancel",
+  "crowding": "Crowding"
+}

@@ -1,0 +1,7 @@
+.gradle/
+.kotlin/
+local.properties
+GeneratedPluginRegistrant.java
+gradle-wrapper.jar
+gradlew
+gradlew.bat

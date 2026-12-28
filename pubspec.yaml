@@ -1,0 +1,40 @@
+name: opentransit_sg
+description: Bus arrivals, routes and trips in Singapore without Google services
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  maplibre_gl: ^0.28.2
+  material_ui: ^1.14.0
+  meta: any
+  path_provider: ^2.1.7
+
+dev_dependencies:
+  analyzer: any
+  fake_async: any
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  leak_tracker_flutter_testing: any
+  maplibre_gl_platform_interface: any
+  path: any
+  test: any
+  yaml: any
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/data/network.json
+    - assets/map/singapore.pmtiles
+    - assets/map/glyphs/NotoSansRegular/
+    - assets/map/glyphs/OFL.txt

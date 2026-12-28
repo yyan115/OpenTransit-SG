@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenTransit SG</string>
+    <string name="channel_watching">Running alerts</string>
+    <string name="channel_alerts">Bus alerts</string>
+    <string name="stop">Stop</string>
+    <string name="refresh">Refresh</string>
+    <string name="widget_empty">Open the app and choose a stop</string>
+    <string name="widget_description">Next buses at a stop</string>
+</resources>
