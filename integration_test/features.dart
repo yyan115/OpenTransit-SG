@@ -27,6 +27,7 @@ import 'steps.dart';
 import 'town.dart';
 
 const Duration _refreshes = Duration(seconds: 25);
+const Duration _loads = Duration(seconds: 1);
 const int _asksInTime = 3;
 const int _third = 2;
 
@@ -182,8 +183,13 @@ void _travelFeatures() {
     await _town(tester);
     await tap(tester, find.byIcon(Icons.map), settle: false);
     await until(tester, find.text('Choose a bus on the map'));
-    await tap(tester, find.byTooltip('Centre on my location'), settle: false);
-    await until(tester, find.text('Bus 1'));
+    // The button does nothing until the map is there, which takes a slow
+    // phone a while.
+    await untilTrue(tester, () async {
+      await tester.tap(find.byTooltip('Centre on my location'));
+      await tester.pump(_loads);
+      return find.text('Bus 1').evaluate().isNotEmpty;
+    });
     await tap(tester, find.text('Follow'), settle: false);
     await until(tester, find.text('Stop following'));
     await tester.pump(_refreshes);
