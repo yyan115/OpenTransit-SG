@@ -122,6 +122,8 @@ class AlertService : Service() {
             context.startForegroundService(intent(context, request)) != null
 
         fun stop(context: Context) {
+            // The service ends a moment later, and the app asks at once.
+            active = null
             context.stopService(Intent(context, AlertService::class.java))
         }
     }
