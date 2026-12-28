@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:maplibre_gl/maplibre_gl.dart' show MapLibreMapController;
 import 'package:material_ui/material_ui.dart';
 import 'package:opentransit_sg/domain/settings.dart';
 import 'package:opentransit_sg/ui/about_screen.dart';
@@ -145,6 +147,32 @@ void main() {
     expect(map.camera, hasLength(_both));
     expect(jsonEncode(map.camera.first), contains('zoomIn'));
     expect(jsonEncode(map.camera.last), contains('zoomOut'));
+    await unmount(tester);
+  });
+
+  testWidgets('[MAP-1] a map that was closed is left alone', (tester) async {
+    final Harness app = _harness();
+    app.location.fixes = [pointAt(0)];
+    final FakeMap map = await _open(tester, app);
+    map.failure = mapClosed;
+    await tester.tap(find.byTooltip('Zoom in'));
+    await tester.tap(find.byTooltip('Centre on my location'));
+    await _wait(tester);
+    expect(tester.takeException(), isNull);
+    final layers = MapLayers(
+      MapLibreMapController(
+        maplibrePlatform: map,
+        annotationOrder: const [],
+        annotationConsumeTapEvents: const [],
+      ),
+    );
+    await expectLater(layers.zoom(closer: true), completes);
+    map.failure = 'broken';
+    await expectLater(
+      layers.zoom(closer: true),
+      throwsA(isA<PlatformException>()),
+    );
+    map.failure = null;
     await unmount(tester);
   });
 

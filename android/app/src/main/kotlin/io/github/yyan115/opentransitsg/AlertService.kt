@@ -48,7 +48,7 @@ class AlertService : Service() {
         MethodChannel(started.dartExecutor.binaryMessenger, CHANNEL)
             .setMethodCallHandler { call, result -> handle(call, result) }
         started.dartExecutor.executeDartEntrypoint(
-            DartExecutor.DartEntrypoint(loader.findAppBundlePath(), ENTRYPOINT),
+            DartExecutor.DartEntrypoint(loader.findAppBundlePath(), LIBRARY, ENTRYPOINT),
             listOf(request),
         )
         engine = started
@@ -104,6 +104,9 @@ class AlertService : Service() {
     companion object {
         const val CHANNEL = "opentransit/alerts"
         const val ENTRYPOINT = "alertMain"
+
+        // Named, so that the function is found when another library starts the app.
+        const val LIBRARY = "package:opentransit_sg/main.dart"
         const val ACTION_STOP = "io.github.yyan115.opentransitsg.STOP"
         const val EXTRA_REQUEST = "request"
         private const val RIDE_MARK = "\"type\":\"ride\""

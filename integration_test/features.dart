@@ -142,7 +142,7 @@ void _stopFeatures() {
     await back(tester);
     await back(tester);
     await _search(tester, '1');
-    await tap(tester, find.text('Route 1'));
+    await tap(tester, find.widgetWithIcon(ListTile, Icons.route));
     expect(find.text('Town Stop 1'), findsWidgets);
   });
 
@@ -194,7 +194,11 @@ void _travelFeatures() {
   ) async {
     await _town(tester);
     await _search(tester, 'Town');
-    expect(find.text('Town Mall'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Town Mall'),
+      scrollStep,
+      scrollable: find.byType(Scrollable).last,
+    );
     await back(tester);
     await tap(tester, find.byIcon(Icons.alt_route));
     await tap(tester, find.text('Choose a destination').first);
@@ -206,6 +210,7 @@ void _travelFeatures() {
     await tap(tester, find.textContaining('Direct'));
     await tap(tester, find.text('Start ride alert'));
     await until(tester, find.text('Alert set'));
+    expect(find.text('Alert set'), findsOneWidget);
   });
 }
 

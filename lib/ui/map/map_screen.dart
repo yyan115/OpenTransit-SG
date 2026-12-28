@@ -113,6 +113,13 @@ class _MapScreenState extends State<MapScreen> {
               children: [
                 if (tiles != null) _map(context, tiles),
                 Align(
+                  alignment: Alignment.topRight,
+                  child: Padding(
+                    padding: const EdgeInsets.all(_spacing),
+                    child: _buttons(context),
+                  ),
+                ),
+                Align(
                   alignment: Alignment.bottomCenter,
                   child: ListenableBuilder(
                     listenable: model,
@@ -121,7 +128,6 @@ class _MapScreenState extends State<MapScreen> {
                 ),
               ],
             ),
-      floatingActionButton: _buttons(context),
     );
   }
 

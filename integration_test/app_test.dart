@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:opentransit_sg/composition.dart';
-import 'package:opentransit_sg/main.dart' as app;
 import 'package:opentransit_sg/ui/app.dart';
 import 'package:opentransit_sg/ui/app_model.dart';
 
@@ -14,10 +13,6 @@ import 'steps.dart';
 const Duration _settle = Duration(seconds: 2);
 const String _stopCode = '83139';
 const String _stopName = 'After Joo Chiat Place';
-
-/// The alert service starts the code here, as main.dart is not the app.
-@pragma('vm:entry-point')
-Future<void> alertMain(List<String> arguments) => app.alertMain(arguments);
 
 Future<void> _start(WidgetTester tester) async {
   final model = AppModel(await buildServices());

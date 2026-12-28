@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:maplibre_gl_platform_interface/maplibre_gl_platform_interface.dart';
 
@@ -21,6 +22,17 @@ class FakeMap extends MapLibrePlatform {
   final Map<String, Object?> sources = {};
   final List<core.Symbol> calls = [];
   int cameraMoves = 0;
+
+  /// Code of the failure of every change of the map, or null when it works.
+  String? failure;
+
+  void _fail() {
+    final String? code = failure;
+    if (code != null) {
+      throw PlatformException(code: code);
+    }
+  }
+
   final List<Object?> camera = [];
   Map<String, dynamic> created = const {};
 
@@ -48,10 +60,14 @@ class FakeMap extends MapLibrePlatform {
   Future<void> setGeoJsonSource(
     String sourceId,
     Map<String, dynamic> geojson,
-  ) async => sources[sourceId] = geojson;
+  ) async {
+    _fail();
+    sources[sourceId] = geojson;
+  }
 
   @override
   Future<bool?> moveCamera(CameraUpdate cameraUpdate) async {
+    _fail();
     cameraMoves++;
     camera.add(cameraUpdate.toJson());
     return true;

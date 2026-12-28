@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 import '../../domain/geo.dart';
@@ -19,6 +20,20 @@ const double _meRadius = 8;
 const double _routeWidth = 4;
 const double _stopMinZoom = 13;
 
+/// What the plugin answers when the map was closed while a call was on its way.
+const String mapClosed = 'MAP_NOT_READY';
+
+/// Runs a call of the map, and does nothing when the map is gone.
+Future<void> _unlessClosed(Future<void> Function() call) async {
+  try {
+    await call();
+  } on PlatformException catch (failure) {
+    if (failure.code != mapClosed) {
+      rethrow;
+    }
+  }
+}
+
 /// The layers the app adds on top of the map.
 class MapLayers {
   /// Creates a [MapLayers].
@@ -30,8 +45,10 @@ class MapLayers {
   /// Whether the layers exist.
   bool ready = false;
 
-  /// Adds one line.
-  Future<void> add(GeoJson stops) async {
+  /// Adds the sources and layers of the app.
+  Future<void> add(GeoJson stops) => _unlessClosed(() => _add(stops));
+
+  Future<void> _add(GeoJson stops) async {
     await controller.addGeoJsonSource(stopsLayer, stops, promoteId: 'code');
     await controller.addGeoJsonSource(_routeLayer, routeShape(null));
     await controller.addGeoJsonSource(
@@ -86,25 +103,25 @@ class MapLayers {
   }
 
   /// Draws buses and a route.
-  Future<void> show(GeoJson buses, GeoJson route) async {
+  Future<void> show(GeoJson buses, GeoJson route) {
     assert(ready, 'layers first');
     assert(buses.isNotEmpty && route.isNotEmpty, 'shapes');
-    await controller.setGeoJsonSource(busLayer, buses);
-    await controller.setGeoJsonSource(_routeLayer, route);
+    return _unlessClosed(() async {
+      await controller.setGeoJsonSource(busLayer, buses);
+      await controller.setGeoJsonSource(_routeLayer, route);
+    });
   }
 
   /// Draws the position of the phone.
   Future<void> me(GeoJson point) =>
-      controller.setGeoJsonSource(_meLayer, point);
+      _unlessClosed(() => controller.setGeoJsonSource(_meLayer, point));
 
   /// Moves the camera one step closer, or one step away.
-  Future<void> zoom({required bool closer}) async {
-    final bool? moved = await controller.moveCamera(
+  Future<void> zoom({required bool closer}) => _unlessClosed(
+    () => controller.moveCamera(
       closer ? CameraUpdate.zoomIn() : CameraUpdate.zoomOut(),
-    );
-    assert(moved != null || !ready, 'the camera moved');
-    assert(controller.toString().isNotEmpty, 'a map');
-  }
+    ),
+  );
 
   /// Moves the camera.
   Future<void> look(
@@ -112,19 +129,20 @@ class MapLayers {
     double bearing,
     double zoom,
     double tilt,
-  ) async {
+  ) {
     assert(zoom > 0, 'a zoom');
     assert(tilt >= 0, 'a tilt');
-    final bool? moved = await controller.moveCamera(
-      CameraUpdate.newCameraPosition(
-        CameraPosition(
-          target: LatLng(target.latitude, target.longitude),
-          zoom: zoom,
-          tilt: tilt,
-          bearing: bearing,
+    return _unlessClosed(
+      () => controller.moveCamera(
+        CameraUpdate.newCameraPosition(
+          CameraPosition(
+            target: LatLng(target.latitude, target.longitude),
+            zoom: zoom,
+            tilt: tilt,
+            bearing: bearing,
+          ),
         ),
       ),
     );
-    assert(moved != null || !ready, 'the camera moved');
   }
 }
