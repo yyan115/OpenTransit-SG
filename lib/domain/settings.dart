@@ -17,7 +17,7 @@ const int minLeadMinutes = 1;
 const int maxLeadMinutes = 30;
 
 /// Lead time unless chosen.
-const int defaultLeadMinutes = 3;
+const int defaultLeadMinutes = 4;
 
 /// What the user chose.
 class AppSettings {
