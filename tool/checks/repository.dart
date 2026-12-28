@@ -62,6 +62,15 @@ List<String> _files(Project project, [String folder = '']) {
   ]..sort();
 }
 
+/// The workflows that a change waits for, and the minutes each job may take.
+const List<String> _waitedFor = ['check.yml', 'codeql.yml'];
+const int _minutes = 10;
+const String _timeout = '    timeout-minutes: ';
+
+bool _slow(String line) =>
+    line.startsWith(_timeout) &&
+    int.parse(line.substring(_timeout.length)) > _minutes;
+
 /// Actions are pinned by their commit, permissions are stated, and no text of
 /// an event reaches a shell.
 List<Finding> checkWorkflows(Project project) {
@@ -71,23 +80,30 @@ List<Finding> checkWorkflows(Project project) {
       continue;
     }
     final List<String> lines = _read(project, name).split('\n');
-    if (name.contains('workflows') &&
-        !lines.contains('permissions:') &&
-        !lines.contains('permissions: read-all')) {
-      findings.add(Finding('workflows', name, 1, 'state the permissions'));
-    }
     findings.addAll(_steps(name, lines));
-    final int jobs = lines.where((l) => l.startsWith('    runs-on:')).length;
-    final int limits = lines
-        .where((l) => l.startsWith('    timeout-minutes:'))
-        .length;
-    if (name.contains('workflows') && limits < jobs) {
-      findings.add(Finding('workflows', name, 1, 'give each job a limit'));
+    if (name.contains('workflows')) {
+      findings.addAll(_workflow(name, lines));
     }
   }
   assert(findings.every((f) => f.rule == 'workflows'), 'one rule');
   assert(findings.every((f) => f.line > 0), 'a line');
   return findings;
+}
+
+/// The rules for a whole workflow.
+Iterable<Finding> _workflow(String name, List<String> lines) sync* {
+  if (!lines.contains('permissions:') &&
+      !lines.contains('permissions: read-all')) {
+    yield Finding('workflows', name, 1, 'state the permissions');
+  }
+  final int jobs = lines.where((l) => l.startsWith('    runs-on:')).length;
+  final int limits = lines.where((l) => l.startsWith(_timeout)).length;
+  if (limits < jobs) {
+    yield Finding('workflows', name, 1, 'give each job a limit');
+  }
+  if (_waitedFor.any(name.endsWith) && lines.any(_slow)) {
+    yield Finding('workflows', name, 1, 'a change waits too long');
+  }
 }
 
 Iterable<Finding> _steps(String name, List<String> lines) sync* {

@@ -83,6 +83,21 @@ class Workspace {
     return outcome;
   }
 
+  /// Runs one test file and returns its report of the lines it ran.
+  Future<List<String>> cover(String test, String report) async {
+    final ProcessResult result = await Process.run('flutter', [
+      'test',
+      '--no-pub',
+      '--coverage',
+      '--coverage-path=$report',
+      test,
+    ], workingDirectory: root);
+    if (result.exitCode != 0) {
+      throw ProcessException('flutter', ['test', test], '${result.stdout}');
+    }
+    return File(report).readAsLinesSync();
+  }
+
   /// The quick tests first, because most mutants end there.
   static List<List<String>> _batches(List<String> tests) {
     bool quick(String test) => _quick.any(test.startsWith);

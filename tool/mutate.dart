@@ -30,8 +30,8 @@ Future<void> main(List<String> arguments) async {
     return;
   }
   Directory(_report).createSync(recursive: true);
-  final CoverageMap coverage = await _cover();
   final int jobs = int.parse(options['--jobs'] ?? '$_defaultJobs');
+  final CoverageMap coverage = await _cover(jobs);
   final List<Mutant> survivors = await _run(mutants, coverage, jobs);
   final List<Mutant> open = unexplained(
     survivors,
@@ -135,22 +135,24 @@ Future<Set<String>> _changedLines(String base) async {
 }
 
 /// Runs each test file once to learn which lines it runs.
-Future<CoverageMap> _cover() async {
+Future<CoverageMap> _cover(int jobs) async {
   final map = CoverageMap();
-  for (final String test in testFiles('test')) {
-    final report = '$_report/${test.replaceAll('/', '_')}.info';
-    final ProcessResult result = await Process.run('flutter', [
-      'test',
-      '--no-pub',
-      '--coverage',
-      '--coverage-path=$report',
-      test,
-    ]);
-    if (result.exitCode != 0) {
-      throw ProcessException('flutter', ['test', test], '${result.stdout}');
+  final List<String> tests = testFiles('test');
+  final Iterator<String> queue = tests.iterator;
+  final reports = '${Directory.current.path}/$_report';
+  Future<void> worker() async {
+    final space = Workspace.copy();
+    for (var i = 0; i < tests.length && queue.moveNext(); i++) {
+      final String test = queue.current;
+      final report = '$reports/${test.replaceAll('/', '_')}.info';
+      map.add(test, await space.cover(test, report));
     }
-    map.add(test, File(report).readAsLinesSync());
+    space.delete();
   }
+
+  final List<void> _ = await Future.wait([
+    for (var i = 0; i < jobs; i++) worker(),
+  ]);
   return map;
 }
 
