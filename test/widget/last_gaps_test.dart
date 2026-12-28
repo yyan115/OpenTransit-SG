@@ -143,8 +143,11 @@ void main() {
     tester,
   ) async {
     final location = _Later();
-    final app = Harness()..locationPort = location;
+    final app = Harness(mapStyle: '/data/sg.pmtiles')..locationPort = location;
+    final map = FakeMap.install();
     await app.pumpScreen(tester, const MapScreen());
+    map.loadStyle();
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Centre on my location'));
     await unmount(tester);
     location.answer.complete(pointAt(0));
