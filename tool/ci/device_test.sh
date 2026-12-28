@@ -23,6 +23,16 @@ grant() {
 }
 grant &
 granter=$!
-trap 'kill "$granter" 2> /dev/null || true' EXIT
+
+# The position of the emulator, which is the first stop of the test town.
+place() {
+  for _ in $(seq "$attempts"); do
+    adb emu geo fix 103.8 1.3 > /dev/null 2>&1 || true
+    sleep 1
+  done
+}
+place &
+placer=$!
+trap 'kill "$granter" "$placer" 2> /dev/null || true' EXIT
 
 dart run tool/check.dart device
